@@ -1,0 +1,13 @@
+flask
+flask-cors
+langchain
+langchain-groq
+langchain-cohere
+langchain-pinecone
+PyPDF2
+python-docx
+openpyxl
+pandas
+langchain-experimental
+tabulate
+python-dotenv

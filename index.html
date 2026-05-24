@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI RAG Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+    <main class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-info">
+                <div class="ai-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="ai-details">
+                    <h1>المساعد الذكي (RAG)</h1>
+                    <p>متصل وجاهز للمساعدة عبر n8n</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" title="الإعدادات" id="settings-btn">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    أهلاً بك! أنا مساعدك الذكي الخاص. أنا متصل بقاعدة بياناتك وجاهز للإجابة على أي أسئلة بناءً على مستنداتك بدقة فائقة. كيف يمكنني مساعدتك اليوم؟
+                </div>
+                <div class="message-time">الآن</div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-wrapper">
+            <div id="file-status-container" class="file-status hidden">
+                <i class="fa-solid fa-file-alt"></i>
+                <span id="file-name"></span>
+                <button type="button" class="icon-btn" id="remove-file-btn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="chat-form" class="chat-form">
+                <div class="input-container">
+                    <input type="file" id="file-upload" accept=".txt,.pdf,.docx,.csv,.xlsx,.xls" style="display: none;">
+                    <label for="file-upload" class="icon-btn attach-btn" title="إرفاق مستند للذاكرة (Pinecone)">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </label>
+                    <input type="text" id="user-input" placeholder="اكتب سؤالك هنا..." autocomplete="off" required>
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Settings Modal (Hidden by default) -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>إعدادات الربط (Webhook)</h2>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="webhook-url">رابط n8n Webhook</label>
+                    <input type="url" id="webhook-url" placeholder="https://your-webhook-url.com" value="https://uncaged-unnormalising-charise.ngrok-free.dev/webhook/chat">
+                    <small>الرابط الذي يستقبل أسئلتك في n8n.</small>
+                </div>
+                <button class="primary-btn" id="save-settings">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
